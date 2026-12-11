@@ -19,6 +19,7 @@ import { serverDatabases, sqliteFiles, projectRuntime } from './detect';
 import { listDumps, findDump } from './dumps';
 import type { Dump } from './dumps';
 import { parseTables, tablesHtml, sizeOf } from './tables';
+import { addCatalogs } from './i18n';
 
 export * from './engine';
 export * from './detect';
@@ -132,6 +133,7 @@ export function pickDatabase(dbs: DatabaseFound[], form: Form): DatabaseFound | 
 export const adminInstalled = (projectDir: string, t: AdminTool): boolean => fs.existsSync(path.join(projectDir, '.ddev', `docker-compose.${t.ddevAddon.service}.yaml`));
 
 export function registerDatabase(api: PluginApi, engine: DatabaseEngine): void {
+  addCatalogs(api);
   const fam = familyOf(api);
   const me: Registered = { engine, api };
   fam.engines.set(engine.id, me);
