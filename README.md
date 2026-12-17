@@ -1,5 +1,9 @@
 # @webship.co/workspace-database
 
+<!-- links:start -->
+**Links:** [npm](https://www.npmjs.com/package/@webship.co/workspace-database) · [GitHub](https://github.com/webship/workspace-database) · [Issues](https://github.com/webship/workspace-database/issues) · [Releases](https://github.com/webship/workspace-database/releases) · [Webship Workspace](https://webship.co/docs/webship-workspace/1.0.x)
+<!-- links:end -->
+
 The database family's shared base for [Webship Workspace](https://github.com/webship/workspace) plugins, the
 container-based development workspace (DDEV by default). It holds the contract a database engine plugin fills in,
 the readers that say which engine and version a project uses, and the **DATABASE** menu on a project row, which
@@ -13,6 +17,14 @@ It is not a plugin itself: it has no manifest, and the dashboard never loads it.
 | MySQL | [`@webship.co/workspace-mysql`](https://github.com/webship/workspace-mysql) | `cmd-tools-mysql.sh` |
 | PostgreSQL | [`@webship.co/workspace-postgresql`](https://github.com/webship/workspace-postgresql) | `cmd-tools-postgresql.sh` |
 | SQLite, the light database | [`@webship.co/workspace-sqlite`](https://github.com/webship/workspace-sqlite) | `cmd-tools-sqlite.sh` |
+
+## Install
+
+```bash
+npm install @webship.co/workspace-database
+```
+
+In a member plugin of the family, as a dependency. A workspace gets it with that plugin: `bash core/scripts/plugins.sh --require <plugin> --with-needs`.
 
 ## The DATABASE menu
 
